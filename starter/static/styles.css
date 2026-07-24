@@ -1,0 +1,336 @@
+:root {
+    color-scheme: light;
+    --bg: #f4f7fb;
+    --panel: #ffffff;
+    --panel-alt: #f8fafc;
+    --text: #10213a;
+    --muted: #5b6b7a;
+    --border: #d8e2eb;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --success: #16a34a;
+    --warning: #ca8a04;
+    --danger: #dc2626;
+    --board-border: #24364a;
+    --block-light: #f8fafc;
+    --block-dark: #e2e8f0;
+    --cell-border: #8b9aad;
+    --prefilled: #dbeafe;
+    --focus: #2563eb;
+    --focus-bg: #dbeafe;
+    --incorrect: #fee2e2;
+    --incorrect-text: #991b1b;
+}
+
+body.dark {
+    color-scheme: dark;
+    --bg: #07111f;
+    --panel: #111c2f;
+    --panel-alt: #18253b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #233449;
+    --accent: #818cf8;
+    --accent-soft: #312e81;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --board-border: #8ba2bf;
+    --block-light: #16253a;
+    --block-dark: #21354c;
+    --cell-border: #48607b;
+    --prefilled: #23406b;
+    --focus: #60a5fa;
+    --focus-bg: #1d4ed8;
+    --incorrect: #7f1d1d;
+    --incorrect-text: #fecaca;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button,
+select,
+input {
+    font: inherit;
+}
+
+.app-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.theme-toggle,
+button {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover,
+button:hover {
+    transform: translateY(-1px);
+}
+
+.theme-toggle {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.sidebar-card,
+.board-card,
+.scoreboard-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+.sidebar-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.difficulty-selector {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-alt);
+    color: var(--text);
+}
+
+.timer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--panel-alt);
+    font-weight: 700;
+}
+
+.timer-label {
+    color: var(--muted);
+}
+
+.action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.action-row button:nth-child(1) {
+    background: var(--accent);
+    color: white;
+}
+
+.action-row button:nth-child(2) {
+    background: var(--warning);
+    color: white;
+}
+
+.action-row button:nth-child(3) {
+    background: var(--success);
+    color: white;
+}
+
+.message {
+    min-height: 1.4rem;
+    margin: 0;
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.board-card {
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sudoku-board {
+    display: inline-block;
+    border: 4px solid var(--board-border);
+    border-radius: 16px;
+    padding: 6px;
+    background: var(--panel-alt);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.sudoku-row {
+    display: flex;
+}
+
+.sudoku-cell {
+    width: 54px;
+    height: 54px;
+    border: 1px solid var(--cell-border);
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    outline: none;
+    background: var(--block-light);
+    color: var(--text);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.sudoku-cell.block-dark {
+    background: var(--block-dark);
+}
+
+.sudoku-cell:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    background: var(--focus-bg);
+}
+
+.sudoku-cell.prefilled {
+    background: var(--prefilled);
+    font-weight: 800;
+}
+
+.sudoku-cell.incorrect {
+    background: var(--incorrect);
+    color: var(--incorrect-text);
+}
+
+.sudoku-row .sudoku-cell:nth-child(3n) {
+    border-right: 3px solid var(--board-border);
+}
+
+.sudoku-row:nth-child(3n) .sudoku-cell {
+    border-bottom: 3px solid var(--board-border);
+}
+
+.scoreboard-card {
+    margin-top: 24px;
+    padding: 20px 24px 24px;
+}
+
+.scoreboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.scoreboard-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.ghost-button {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+}
+
+.scoreboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+}
+
+.scoreboard-table th,
+.scoreboard-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.scoreboard-table thead th {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.scoreboard-empty {
+    text-align: center;
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-card {
+        order: 2;
+    }
+}
+
+@media (max-width: 620px) {
+    .app-shell {
+        padding: 20px 12px 32px;
+    }
+
+    .sudoku-cell {
+        width: 42px;
+        height: 42px;
+        font-size: 1rem;
+    }
+
+    .scoreboard-table {
+        font-size: 0.95rem;
+    }
+}
